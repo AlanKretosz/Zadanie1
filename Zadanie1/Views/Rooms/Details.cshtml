@@ -1,0 +1,47 @@
+@model Zadanie1.Models.Room
+
+@{
+    ViewData["Title"] = "Szczegóły pokoju";
+}
+
+<h1>Szczegóły pokoju</h1>
+
+<div class="row">
+    <div class="col-md-8">
+        <div class="card mb-4">
+            @if (!string.IsNullOrEmpty(Model.ThumbnailUrl))
+            {
+                <img src="@Model.ThumbnailUrl" class="card-img-top" alt="@Model.Name" style="max-height: 300px; object-fit: cover;">
+            }
+            <div class="card-body">
+                <h2 class="card-title">@Model.Name</h2>
+                <div class="row mb-3">
+                    <div class="col-md-6">
+                        <p><strong>Wielkość:</strong> @Model.Size m²</p>
+                        <p><strong>Data pomiaru:</strong> @Model.MeasurementDate.ToShortDateString()</p>
+                    </div>
+                    <div class="col-md-6">
+                        <p><strong>Szerokość geograficzna:</strong> @Model.Latitude</p>
+                        <p><strong>Długość geograficzna:</strong> @Model.Longitude</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <h5>Opis:</h5>
+                    <p>@(string.IsNullOrEmpty(Model.Description) ? "Brak opisu" : Model.Description)</p>
+                </div>
+                <div class="mb-3">
+                    <h5>Informacje dodatkowe:</h5>
+                    <p><strong>Data utworzenia:</strong> @Model.CreatedAt.ToString("dd.MM.yyyy HH:mm")</p>
+                    @if (Model.UpdatedAt.HasValue)
+                    {
+                        <p><strong>Ostatnia aktualizacja:</strong> @Model.UpdatedAt.Value.ToString("dd.MM.yyyy HH:mm")</p>
+                    }
+                </div>
+                <div>
+                    <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edytuj</a>
+                    <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
