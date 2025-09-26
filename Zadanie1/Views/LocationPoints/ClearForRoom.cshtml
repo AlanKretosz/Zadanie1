@@ -1,0 +1,26 @@
+@{
+    ViewData["Title"] = "Usuń punkty lokacji";
+}
+
+<h1>Usuń punkty lokacji</h1>
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">@TempData["ErrorMessage"]</div>
+}
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">@TempData["Message"]</div>
+}
+
+<div class="alert alert-warning">
+    <p>Pokój: <strong>@ViewBag.Room?.Name</strong></p>
+    <p>Liczba punktów do usunięcia: <strong>@ViewBag.PointsCount</strong></p>
+    <p>Czy na pewno chcesz usunąć wszystkie punkty lokacji dla tego pokoju? Tej operacji nie można cofnąć.</p>
+</div>
+
+<form asp-action="ClearForRoomConfirmed" method="post">
+    <input type="hidden" name="roomId" value="@ViewBag.Room.Id" />
+    <button type="submit" class="btn btn-danger">Usuń wszystkie punkty</button>
+    <a asp-controller="Rooms" asp-action="Delete" asp-route-id="@ViewBag.Room.Id" class="btn btn-secondary">Powrót</a>
+</form>

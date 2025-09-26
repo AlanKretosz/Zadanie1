@@ -6,6 +6,14 @@
 
 <h1>Usuń pokój</h1>
 
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-warning">
+        <p>@TempData["ErrorMessage"]</p>
+        <p>Aby usunąć punkty lokacji, <a asp-controller="LocationPoints" asp-action="ClearForRoom" asp-route-roomId="@Model.Id">kliknij tutaj</a>.</p>
+    </div>
+}
+
 <div class="alert alert-danger">
     <h3>Czy na pewno chcesz usunąć ten pokój?</h3>
     <p>Ta operacja jest nieodwracalna.</p>
@@ -20,7 +28,7 @@
             <dd class="col-sm-9">@Model.Size m²</dd>
             
             <dt class="col-sm-3">Data pomiaru</dt>
-            <dd class="col-sm-9">@Model.MeasurementDate.ToShortDateString()</dd>
+            <dd class="col-sm-9">@(Model.MeasurementDate?.ToShortDateString() ?? "Brak")</dd>
             
             <dt class="col-sm-3">Opis</dt>
             <dd class="col-sm-9">@(string.IsNullOrEmpty(Model.Description) ? "Brak opisu" : Model.Description)</dd>

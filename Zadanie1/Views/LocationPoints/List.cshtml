@@ -1,0 +1,55 @@
+@model IEnumerable<Zadanie1.Models.LocationPoint>
+
+@{
+    ViewData["Title"] = "Punkty lokacji";
+}
+
+<h1>Punkty lokacji dla pokoju @ViewBag.Room.Name</h1>
+
+<p>
+    <a asp-action="Create" asp-route-roomId="@ViewBag.Room.Id" class="btn btn-primary">Dodaj nowy punkt</a>
+    <a asp-controller="Rooms" asp-action="Details" asp-route-id="@ViewBag.Room.Id" class="btn btn-secondary">Powrót do pokoju</a>
+</p>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["Message"]
+    </div>
+}
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead>
+            <tr>
+                <th>@Html.DisplayNameFor(model => model.Latitude)</th>
+                <th>@Html.DisplayNameFor(model => model.Longitude)</th>
+                <th>@Html.DisplayNameFor(model => model.MeasurementDate)</th>
+                <th>@Html.DisplayNameFor(model => model.CreatedAt)</th>
+                <th>Akcje</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@Html.DisplayFor(modelItem => item.Latitude)</td>
+                    <td>@Html.DisplayFor(modelItem => item.Longitude)</td>
+                    <td>@(item.MeasurementDate.HasValue ? item.MeasurementDate.Value.ToShortDateString() : "-")</td>
+                    <td>@Html.DisplayFor(modelItem => item.CreatedAt)</td>
+                    <td>
+                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-sm btn-primary me-1">Edytuj</a>
+                        <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-sm btn-danger">Usuń</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">
+        Brak punktów lokacji dla tego pokoju.
+    </div>
+}

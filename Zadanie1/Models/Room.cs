@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 using Microsoft.AspNetCore.Identity;
@@ -7,6 +8,12 @@ namespace Zadanie1.Models
 {
     public class Room
     {
+        public Room()
+        {
+            LocationPoints = new HashSet<LocationPoint>();
+            RoomFiles = new HashSet<RoomFile>();
+        }
+
         public int Id { get; set; }
 
         [Required(ErrorMessage = "Nazwa jest wymagana")]
@@ -25,18 +32,15 @@ namespace Zadanie1.Models
         [Display(Name = "Miniatura")]
         public string? ThumbnailUrl { get; set; }
 
-        [Required(ErrorMessage = "Szerokość geograficzna jest wymagana")]
         [Display(Name = "Szerokość geograficzna")]
         public double Latitude { get; set; }
 
-        [Required(ErrorMessage = "Długość geograficzna jest wymagana")]
         [Display(Name = "Długość geograficzna")]
         public double Longitude { get; set; }
 
-        [Required(ErrorMessage = "Data pomiaru jest wymagana")]
         [DataType(DataType.Date)]
         [Display(Name = "Data pomiaru")]
-        public DateTime MeasurementDate { get; set; }
+        public DateTime? MeasurementDate { get; set; }
 
         [Required]
         public string UserId { get; set; }
@@ -46,5 +50,9 @@ namespace Zadanie1.Models
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime? UpdatedAt { get; set; }
+        
+        public virtual ICollection<LocationPoint> LocationPoints { get; set; }
+
+        public virtual ICollection<RoomFile> RoomFiles { get; set; }
     }
 }

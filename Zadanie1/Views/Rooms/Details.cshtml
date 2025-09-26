@@ -7,8 +7,8 @@
 <h1>Szczegóły pokoju</h1>
 
 <div class="row">
-    <div class="col-md-8">
-        <div class="card mb-4">
+    <div class="col-lg-8">
+        <div class="card mb-4 shadow-sm">
             @if (!string.IsNullOrEmpty(Model.ThumbnailUrl))
             {
                 <img src="@Model.ThumbnailUrl" class="card-img-top" alt="@Model.Name" style="max-height: 300px; object-fit: cover;">
@@ -18,7 +18,7 @@
                 <div class="row mb-3">
                     <div class="col-md-6">
                         <p><strong>Wielkość:</strong> @Model.Size m²</p>
-                        <p><strong>Data pomiaru:</strong> @Model.MeasurementDate.ToShortDateString()</p>
+                        <p><strong>Data pomiaru:</strong> @(Model.MeasurementDate.HasValue ? Model.MeasurementDate.Value.ToShortDateString() : "-")</p>
                     </div>
                     <div class="col-md-6">
                         <p><strong>Szerokość geograficzna:</strong> @Model.Latitude</p>
@@ -37,8 +37,72 @@
                         <p><strong>Ostatnia aktualizacja:</strong> @Model.UpdatedAt.Value.ToString("dd.MM.yyyy HH:mm")</p>
                     }
                 </div>
-                <div>
+                @if (TempData["Message"] != null)
+                {
+                    <div class="alert alert-success mt-3 mb-3">
+                        @TempData["Message"]
+                    </div>
+                }
+                
+                <div class="mb-4">
+                    <h5>Pliki pokoju</h5>
+                    @if (Model.RoomFiles != null && Model.RoomFiles.Any())
+                    {
+                        <ul class="list-group mb-3">
+                            @foreach (var f in Model.RoomFiles)
+                            {
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <a href="@f.FilePath" target="_blank">@f.FileName</a>
+                                        <small class="text-muted ms-2">(@(Math.Round(f.Size / 1024.0, 1)) KB)</small>
+                                        @if (string.Equals(Model.ThumbnailUrl, f.FilePath, StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <span class="badge bg-primary ms-2">Miniatura</span>
+                                        }
+                                    </div>
+                                    <div class="d-flex gap-2 ms-3">
+                                        @if (!string.Equals(Model.ThumbnailUrl, f.FilePath, StringComparison.OrdinalIgnoreCase))
+                                        {
+                                            <form asp-action="SetThumbnail" method="post">
+                                                <input type="hidden" name="id" value="@Model.Id" />
+                                                <input type="hidden" name="fileId" value="@f.Id" />
+                                                <button type="submit" class="btn btn-sm btn-outline-primary">Ustaw jako miniaturę</button>
+                                            </form>
+                                        }
+                                        <form asp-action="DeleteFile" method="post">
+                                            <input type="hidden" name="id" value="@Model.Id" />
+                                            <input type="hidden" name="fileId" value="@f.Id" />
+                                            <button type="submit" class="btn btn-sm btn-outline-danger">Usuń</button>
+                                        </form>
+                                    </div>
+                                </li>
+                            }
+                        </ul>
+                    }
+                    else
+                    {
+                        <p class="text-muted">Brak plików.</p>
+                    }
+
+                    <form asp-action="UploadFiles" method="post" enctype="multipart/form-data">
+                        <input type="hidden" name="id" value="@Model.Id" />
+                        <div class="input-group">
+                            <input type="file" name="files" class="form-control" multiple />
+                            <button type="submit" class="btn btn-outline-primary">Dodaj pliki</button>
+                        </div>
+                        <small class="form-text text-muted">Możesz dodać wiele plików jednocześnie.</small>
+                    </form>
+                </div>
+
+                <div class="mb-3">
+                    <h5>Zarządzanie lokalizacją:</h5>
+                    <a asp-controller="LocationPoints" asp-action="List" asp-route-roomId="@Model.Id" class="btn btn-info">Zarządzaj punktami lokacji</a>
+                    <a asp-controller="LocationPoints" asp-action="Create" asp-route-roomId="@Model.Id" class="btn btn-success">Dodaj nowy punkt</a>
+                </div>
+                
+                <div class="d-flex gap-2 flex-wrap">
                     <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary">Edytuj</a>
+                    <a asp-action="Delete" asp-route-id="@Model.Id" class="btn btn-danger">Usuń</a>
                     <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
                 </div>
             </div>

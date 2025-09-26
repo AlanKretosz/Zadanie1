@@ -4,66 +4,55 @@
     ViewData["Title"] = "Dodaj nowy pokój";
 }
 
-<h1>Dodaj nowy pokój</h1>
-
-<hr />
 <div class="row">
-    <div class="col-md-8">
-        <form asp-action="Create">
-            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
-            
-            <div class="form-group mb-3">
-                <label asp-for="Name" class="control-label"></label>
-                <input asp-for="Name" class="form-control" />
-                <span asp-validation-for="Name" class="text-danger"></span>
+    <div class="col-lg-8">
+        <div class="card shadow-sm">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <h1 class="h4 mb-0">Dodaj nowy pokój</h1>
             </div>
-            
-            <div class="form-group mb-3">
-                <label asp-for="Size" class="control-label"></label>
-                <input asp-for="Size" class="form-control" type="number" step="0.01" />
-                <span asp-validation-for="Size" class="text-danger"></span>
-            </div>
-            
-            <div class="form-group mb-3">
-                <label asp-for="Description" class="control-label"></label>
-                <textarea asp-for="Description" class="form-control" rows="3"></textarea>
-                <span asp-validation-for="Description" class="text-danger"></span>
-            </div>
-            
-            <div class="form-group mb-3">
-                <label asp-for="ThumbnailUrl" class="control-label"></label>
-                <input asp-for="ThumbnailUrl" class="form-control" placeholder="URL do obrazka" />
-                <span asp-validation-for="ThumbnailUrl" class="text-danger"></span>
-            </div>
-            
-            <div class="row mb-3">
-                <div class="col-md-6">
-                    <div class="form-group">
-                        <label asp-for="Latitude" class="control-label"></label>
-                        <input asp-for="Latitude" class="form-control" type="number" step="0.000001" />
-                        <span asp-validation-for="Latitude" class="text-danger"></span>
+            <div class="card-body">
+                @if (TempData["ErrorMessage"] != null)
+                {
+                    <div class="alert alert-danger mb-3">@TempData["ErrorMessage"]</div>
+                }
+                @if (TempData["Message"] != null)
+                {
+                    <div class="alert alert-success mb-3">@TempData["Message"]</div>
+                }
+                <form asp-action="Create" enctype="multipart/form-data" method="post">
+                    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Name" class="form-label"></label>
+                        <input asp-for="Name" class="form-control" />
+                        <span asp-validation-for="Name" class="text-danger"></span>
                     </div>
-                </div>
-                <div class="col-md-6">
-                    <div class="form-group">
-                        <label asp-for="Longitude" class="control-label"></label>
-                        <input asp-for="Longitude" class="form-control" type="number" step="0.000001" />
-                        <span asp-validation-for="Longitude" class="text-danger"></span>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Size" class="form-label"></label>
+                        <input asp-for="Size" class="form-control" type="number" step="0.01" />
+                        <span asp-validation-for="Size" class="text-danger"></span>
                     </div>
-                </div>
+                    
+                    <div class="mb-3">
+                        <label asp-for="Description" class="form-label"></label>
+                        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+                        <span asp-validation-for="Description" class="text-danger"></span>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Zdjęcie</label>
+                        <input class="form-control" type="file" name="file" />
+                        <div class="form-text">Zostanie zapisane w katalogu uploads/rooms i ustawione jako miniatura.</div>
+                    </div>
+                    
+                    <div class="d-flex gap-2 mt-4">
+                        <input type="submit" value="Utwórz" class="btn btn-primary" />
+                        <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
+                    </div>
+                </form>
             </div>
-            
-            <div class="form-group mb-3">
-                <label asp-for="MeasurementDate" class="control-label"></label>
-                <input asp-for="MeasurementDate" class="form-control" type="date" />
-                <span asp-validation-for="MeasurementDate" class="text-danger"></span>
-            </div>
-            
-            <div class="form-group mt-4">
-                <input type="submit" value="Utwórz" class="btn btn-primary" />
-                <a asp-action="Index" class="btn btn-secondary">Powrót do listy</a>
-            </div>
-        </form>
+        </div>
     </div>
 </div>
 

@@ -1,0 +1,38 @@
+@model Zadanie1.Models.Room
+
+@{
+    ViewData["Title"] = "Dodaj punkty lokacji";
+}
+
+<h1>Dodaj punkty lokacji</h1>
+
+<h4>Pokój: @Model.Name</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form asp-action="AddLocation">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Id" />
+            
+            <div class="form-group">
+                <label for="latitude" class="control-label">Szerokość geograficzna</label>
+                <input name="latitude" id="latitude" class="form-control" required />
+            </div>
+            <div class="form-group">
+                <label for="longitude" class="control-label">Długość geograficzna</label>
+                <input name="longitude" id="longitude" class="form-control" required />
+            </div>
+            <div class="form-group mt-3">
+                <input type="submit" value="Zapisz" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-action="Details" asp-route-id="@Model.Id">Powrót do szczegółów</a>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

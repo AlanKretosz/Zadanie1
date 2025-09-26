@@ -31,7 +31,7 @@
                         <h5 class="card-title">@item.Name</h5>
                         <p class="card-text">
                             <strong>Wielkość:</strong> @item.Size m²<br />
-                            <strong>Data pomiaru:</strong> @item.MeasurementDate.ToShortDateString()
+                            <strong>Data pomiaru:</strong> @(item.MeasurementDate.HasValue ? item.MeasurementDate.Value.ToShortDateString() : "-")
                         </p>
                         <p class="card-text text-truncate">@item.Description</p>
                     </div>
